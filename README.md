@@ -16,6 +16,8 @@ clica e confere na tela se o sistema cumpre as regras de negócio.
 | `projeto-anterior` | testes no AutoPeças, sistema desenvolvido pela equipe em outra disciplina |
 | `resultados` | relatórios HTML de cada execução e prints dos defeitos |
 | `sistemas` | sistemas testados: A (Lanchonete e Matrícula), B (Biblioteca e Minicursos) e C (AutoPeças) |
+| `relatorio.pdf` | relatório do Trabalho 2 |
+| `slides.pdf` | slides da apresentação (pacote A) |
 
 ## Versões usadas
 
