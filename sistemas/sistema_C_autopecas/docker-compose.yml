@@ -1,0 +1,45 @@
+# Sobe o AutoPeças inteiro: banco (PostgreSQL), API (Node) e telas (nginx).
+#   docker compose up -d --build     -> liga (o banco sempre começa vazio, só com as tabelas)
+#   docker compose down              -> desliga e descarta os dados
+# Telas: http://localhost:8080      API: http://localhost:3000/api
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: autopecas
+      POSTGRES_PASSWORD: autopecas
+      POSTGRES_DB: autopecas
+    tmpfs:
+      - /var/lib/postgresql/data
+    volumes:
+      - ./backend/src/config/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U autopecas -d autopecas"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  backend:
+    build: ./backend
+    environment:
+      PORT: 3000
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_USER: autopecas
+      DB_PASSWORD: autopecas
+      DB_NAME: autopecas
+    ports:
+      - "3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    image: nginx:alpine
+    volumes:
+      - ./frontend:/usr/share/nginx/html:ro
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sistema AutoPeças</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+    <script src="js/config.js" defer></script>
+    <script src="js/dashboard.js" defer></script>
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div class="logo">
+        <i class="fa-solid fa-car"></i>
+        <h2>AutoPeças</h2>
+      </div>
+      <nav>
+        <a class="active" href="index.html">
+          <i class="fa-solid fa-house"></i>
+          Dashboard
+        </a>
+        <a href="categorias.html">
+          <i class="fa-solid fa-layer-group"></i>
+          Categorias
+        </a>
+        <a href="clientes.html">
+          <i class="fa-solid fa-users"></i>
+          Clientes
+        </a>
+        <a href="pecas.html">
+          <i class="fa-solid fa-screwdriver-wrench"></i>
+          Peças
+        </a>
+        <a href="pedidos.html">
+          <i class="fa-solid fa-cart-shopping"></i>
+          Pedidos
+        </a>
+      </nav>
+    </aside>
+    <main>
+      <header>
+        <h1>Sistema de Gerenciamento de Vendas de Autopeças</h1>
+      </header>
+      <section class="cards">
+        <div class="card">
+          <i class="fa-solid fa-layer-group"></i>
+          <h3>Categorias</h3>
+          <span id="totalCategorias">0</span>
+        </div>
+        <div class="card">
+          <i class="fa-solid fa-users"></i>
+          <h3>Clientes</h3>
+          <span id="totalClientes">0</span>
+        </div>
+        <div class="card">
+          <i class="fa-solid fa-screwdriver-wrench"></i>
+          <h3>Peças</h3>
+          <span id="totalPecas">0</span>
+        </div>
+        <div class="card">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <h3>Pedidos</h3>
+          <span id="totalPedidos">0</span>
+        </div>
+      </section>
+      <section class="bemvindo">
+        <h2>Bem-vindo!</h2>
+        <p>Use o menu para gerenciar Categorias, Clientes, Peças e Pedidos.</p>
+      </section>
+    </main>
+  </body>
+</html>

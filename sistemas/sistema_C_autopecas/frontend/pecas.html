@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Peças</title>
+
+  <link rel="stylesheet" href="css/style.css" />
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/pecas.js"></script>
+</head>
+
+<body>
+  <aside class="sidebar">
+    <div class="logo">
+      <i class="fa-solid fa-car"></i>
+      <h2>AutoPeças</h2>
+    </div>
+
+    <nav>
+      <a href="index.html">
+        <i class="fa-solid fa-house"></i>
+        Dashboard
+      </a>
+
+      <a href="categorias.html">
+        <i class="fa-solid fa-layer-group"></i>
+        Categorias
+      </a>
+
+      <a href="clientes.html">
+        <i class="fa-solid fa-users"></i>
+        Clientes
+      </a>
+
+      <a class="active" href="pecas.html">
+        <i class="fa-solid fa-screwdriver-wrench"></i>
+        Peças
+      </a>
+
+      <a href="pedidos.html">
+        <i class="fa-solid fa-cart-shopping"></i>
+        Pedidos
+      </a>
+    </nav>
+  </aside>
+
+  <main>
+    <header>
+      <h1>Peças</h1>
+    </header>
+
+    <section class="formulario">
+      <h2 id="tituloFormulario">Nova Peça</h2>
+
+      <input type="text" id="codigo" placeholder="Código" />
+
+      <input type="text" id="nome" placeholder="Nome da peça" />
+
+      <select id="categoria">
+        <option value="">Selecione uma categoria</option>
+      </select>
+
+      <input type="number" id="preco" placeholder="Preço" />
+
+      <input type="number" id="estoque" placeholder="Quantidade em estoque" />
+
+      <div id="campoSituacao" style="display: none">
+        <label>Situação</label>
+
+        <select id="situacao">
+          <option value="ATIVA">ATIVA</option>
+          <option value="INATIVA">INATIVA</option>
+        </select>
+      </div>
+
+      <button id="btnSalvar" class="btn btn-salvar" onclick="salvarPeca()">
+        Cadastrar Peça
+      </button>
+    </section>
+
+    <section class="formulario">
+      <h2>Pesquisar</h2>
+
+      <input type="text" id="pesquisaNome" placeholder="Pesquisar por nome" />
+
+      <button class="btn btn-buscar" onclick="listarPecas()">Buscar</button>
+    </section>
+
+    <section>
+      <table>
+        <thead>
+          <tr>
+            <th>Código</th>
+            <th>Nome</th>
+            <th>Categoria</th>
+            <th>Preço</th>
+            <th>Estoque</th>
+            <th>Situação</th>
+            <th width="180">Ações</th>
+          </tr>
+        </thead>
+
+        <tbody id="tabelaPecas"></tbody>
+      </table>
+    </section>
+  </main>
+</body>
+
+</html>

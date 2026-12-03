@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Categorias</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="js/utils.js" defer></script>
+    <script src="js/categorias.js" defer></script>
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div class="logo">
+        <i class="fa-solid fa-car"></i>
+        <h2>AutoPeças</h2>
+      </div>
+      <nav>
+        <a href="index.html">
+          <i class="fa-solid fa-house"></i>
+          Dashboard
+        </a>
+        <a class="active" href="categorias.html">
+          <i class="fa-solid fa-layer-group"></i>
+          Categorias
+        </a>
+        <a href="clientes.html">
+          <i class="fa-solid fa-users"></i>
+          Clientes
+        </a>
+        <a href="pecas.html">
+          <i class="fa-solid fa-screwdriver-wrench"></i>
+          Peças
+        </a>
+        <a href="pedidos.html">
+          <i class="fa-solid fa-cart-shopping"></i>
+          Pedidos
+        </a>
+      </nav>
+    </aside>
+    <main>
+      <header>
+        <h1>Categorias</h1>
+      </header>
+      <section class="formulario">
+        <h2>Nova Categoria</h2>
+        <input type="text" id="nomeCategoria" placeholder="Nome da categoria" />
+        <button onclick="salvarCategoria()">Salvar</button>
+      </section>
+      <section>
+        <table>
+          <thead>
+            <tr>
+              <th>Nome</th>
+              <th width="170">Ações</th>
+            </tr>
+          </thead>
+          <tbody id="tabelaCategorias"></tbody>
+        </table>
+      </section>
+    </main>
+  </body>
+</html>

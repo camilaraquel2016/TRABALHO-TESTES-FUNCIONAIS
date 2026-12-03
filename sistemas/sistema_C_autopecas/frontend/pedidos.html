@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pedidos</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="js/utils.js" defer></script>
+    <script src="js/pedidos.js" defer></script>
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div class="logo">
+        <i class="fa-solid fa-car"></i>
+        <h2>AutoPeças</h2>
+      </div>
+      <nav>
+        <a href="index.html">
+          <i class="fa-solid fa-house"></i>
+          Dashboard
+        </a>
+        <a href="categorias.html">
+          <i class="fa-solid fa-layer-group"></i>
+          Categorias
+        </a>
+        <a href="clientes.html">
+          <i class="fa-solid fa-users"></i>
+          Clientes
+        </a>
+        <a href="pecas.html">
+          <i class="fa-solid fa-screwdriver-wrench"></i>
+          Peças
+        </a>
+        <a class="active" href="pedidos.html">
+          <i class="fa-solid fa-cart-shopping"></i>
+          Pedidos
+        </a>
+      </nav>
+    </aside>
+    <main>
+      <header>
+        <h1>Pedidos</h1>
+      </header>
+      <section class="formulario">
+        <h2>Novo Pedido</h2>
+        <label>Cliente</label>
+        <select id="cliente">
+          <option>Carregando...</option>
+        </select>
+        <h3>Adicionar Item</h3>
+        <select id="peca">
+          <option>Carregando...</option>
+        </select>
+        <input type="number" id="quantidade" placeholder="Quantidade" />
+        <button id="btn-adicionar-item" onclick="adicionarItem()">Adicionar Item</button>
+        <br /><br />
+        <table>
+          <thead>
+            <tr>
+              <th>Peça</th>
+              <th>Quantidade</th>
+              <th>Subtotal</th>
+              <th>Ação</th>
+            </tr>
+          </thead>
+          <tbody id="listaItens"></tbody>
+        </table>
+        <br />
+        <p id="totalPedido" style="font-weight: bold; font-size: 18px; margin-bottom: 15px; display: none;"></p>
+        <button id="btn-salvar-pedido" onclick="salvarPedido()">Finalizar Pedido</button>
+      </section>
+      <section>
+        <h2>Pedidos Cadastrados</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Número</th>
+              <th>Cliente</th>
+              <th>Status</th>
+              <th>Total</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="tabelaPedidos"></tbody>
+        </table>
+      </section>
+    </main>
+  </body>
+</html>
